@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percabangan IF-ELSE 3</title>
+    <script>
+    function hitung() {
+        var nama = document.fform.inama.value;
+        var tujuan = document.fform.itujuan.value;
+        var jumlahtiket = parseFloat(document.fform.ijumlah.value) || 0;
+        var ht = 0.0;
+        var sub = 0.0;
+        var diskon = 0.0;
+        var total = 0.0;
+        
+        if (tujuan == "jakarta") {
+            ht = 100000;
+        } else if (tujuan == "cirebon") {
+            ht = 150000;
+        } else {
+            ht = 200000;
+        }
+        
+        sub = jumlahtiket * ht;
+        
+        if (document.fform.imember.checked) {
+            diskon = 0.10 * sub;
+        } else {
+            diskon = 0.0;
+        }
+        
+        total = sub - diskon;
+        
+        document.fform.otiket.value = ht.toLocaleString('id-ID', {style: 'currency', currency: 'IDR'});
+        document.fform.osub.value = sub.toLocaleString('id-ID', {style: 'currency', currency: 'IDR'});
+        document.fform.odiskon.value = diskon.toLocaleString('id-ID', {style: 'currency', currency: 'IDR'});
+        document.fform.ototal.value = total.toLocaleString('id-ID', {style: 'currency', currency: 'IDR'});
+    }
+    </script>
+</head>
+<body>
+    <form name="fform">
+        <table border="1" width="100%" align="center">
+            <tr>
+                <td colspan="4" align="center"><h2>Travel Bintang Abadi</h2></td>
+            </tr>
+            <tr>
+                <td>
+                    Nama: <input type="text" size="20" name="inama"><br>
+                    Tujuan: 
+                    <select name="itujuan">
+                        <option value="jakarta">Jakarta</option>
+                        <option value="cirebon">Cirebon</option>
+                        <option value="tasikmalaya">Tasikmalaya</option>
+                    </select><br>
+                    Jumlah tiket: <input type="number" size="11" name="ijumlah" min="1"><br>
+                    Member: <input type="checkbox" name="imember"> Ya
+                </td>
+                <td>
+                    Harga tiket: <input type="text" size="10" name="otiket" readonly><br>
+                    Sub total: <input type="text" size="10" name="osub" readonly><br>
+                    Diskon: <input type="text" size="10" name="odiskon" readonly><br>
+                    Total Bayar: <input type="text" size="10" name="ototal" readonly>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" align="center">
+                    <input type="button" value="Hitung" onclick="hitung()">
+                    <input type="reset" value="Ulang">
+                </td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>
